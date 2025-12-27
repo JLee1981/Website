@@ -1,0 +1,38 @@
+# Apache-Konfiguration für zusätzliche Privatsphäre
+
+# Sicherheits-Header
+<IfModule mod_headers.c>
+    # Verhindert, dass die Seite in iframes eingebettet wird
+    Header set X-Frame-Options "SAMEORIGIN"
+
+    # Verhindert MIME-Type Sniffing
+    Header set X-Content-Type-Options "nosniff"
+
+    # Aktiviert XSS-Schutz
+    Header set X-XSS-Protection "1; mode=block"
+
+    # Verhindert Referrer-Leaking
+    Header set Referrer-Policy "no-referrer"
+
+    # Verhindert Indexierung durch zusätzlichen Header
+    Header set X-Robots-Tag "noindex, nofollow, noarchive, nosnippet"
+</IfModule>
+
+# Deaktiviert Directory Listing
+Options -Indexes
+
+# Verhindert Zugriff auf sensible Dateien
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Schützt .htaccess selbst
+<Files .htaccess>
+    Require all denied
+</Files>
+
+# Optional: Passwortschutz (auskommentiert - bei Bedarf aktivieren)
+# AuthType Basic
+# AuthName "Geschützter Bereich"
+# AuthUserFile /pfad/zu/.htpasswd
+# Require valid-user
